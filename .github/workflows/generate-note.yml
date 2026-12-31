@@ -11,6 +11,7 @@ on:
 
 permissions:
   issues: write
+    contents: read
 
 jobs:
   generate:
@@ -22,6 +23,7 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           CUSTOM_TOPIC: ${{ github.event.inputs.topic }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           # テーマリスト
           TOPICS=(
@@ -111,5 +113,4 @@ jobs:
           EOF
           )" \
             --label "note-draft"
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        
